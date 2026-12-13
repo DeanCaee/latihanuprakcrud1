@@ -24,7 +24,7 @@ class BookController extends Controller
      */
     public function create()
     {
-        //
+        return view('books.create');
     }
 
     /**
@@ -35,7 +35,20 @@ class BookController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $this->validate($request, [
+            'title' =>'required',
+            'author' =>'requred',
+            'stock' =>'required'
+
+        ]);
+
+        Books::create([
+            'title' =>$request->title,
+            'author' =>$request->author,
+            'stock' =>$request->stock
+        ]);
+
+        return redirect(route('books.index'));
     }
 
     /**
@@ -57,7 +70,8 @@ class BookController extends Controller
      */
     public function edit(Book $book)
     {
-        //
+        $dataeditbooks = Books::find($book->id);
+        return view('books.edit', compact('dataeditbooks'));
     }
 
     /**
@@ -69,7 +83,21 @@ class BookController extends Controller
      */
     public function update(Request $request, Book $book)
     {
-        //
+        $this->validate($request, [
+            'title' =>'required',
+            'author' =>'requred',
+            'stock' =>'required'
+
+        ]);
+
+        $dataupdatebooks = Books::findOrFail($id);
+        $dataupdatebooks->update([
+            'title' =>$request->title,
+            'author' =>$request->author,
+            'stock' =>$request->stock
+        ]);
+
+        return redirect(route('books.index'));
     }
 
     /**
@@ -80,6 +108,7 @@ class BookController extends Controller
      */
     public function destroy(Book $book)
     {
-        //
+       Books::where('id_book', $id)->delete();
+       return redirect(route('books.index'));
     }
 }

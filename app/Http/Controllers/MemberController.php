@@ -57,7 +57,8 @@ class MemberController extends Controller
      */
     public function edit(Member $member)
     {
-        //
+        $dataEditMembers = Member::find($member->id);
+        return view('members.edit', compact('dataEditMembers'));
     }
 
     /**
@@ -69,7 +70,19 @@ class MemberController extends Controller
      */
     public function update(Request $request, Member $member)
     {
-        //
+        $this->validate($request, [
+            'name'  => 'required',
+            'email' => 'required',
+            'phone' => 'required',
+        ]);
+
+        $updateDatamembers = Member::findOrfail($id);
+        $updateDatamembers->update([
+            'name'  => $request->name,
+            'email' => $request->email,
+            'phone' => $request->phone,
+        ]);
+        return redirect(route('members.index'));
     }
 
     /**
@@ -80,6 +93,7 @@ class MemberController extends Controller
      */
     public function destroy(Member $member)
     {
-        //
+        Member::where('member_id', $id)->delete();
+        return redirect(route('members.index'));
     }
 }

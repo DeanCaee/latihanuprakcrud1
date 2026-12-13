@@ -14,7 +14,8 @@ class SupplierController extends Controller
      */
     public function index()
     {
-        //
+        $suppliers = Supplier::all();
+        return view('suppliers.index', compact('suppliers'));
     }
 
     /**
@@ -24,7 +25,7 @@ class SupplierController extends Controller
      */
     public function create()
     {
-        //
+        return view('suppliers.create');
     }
 
     /**
@@ -69,7 +70,19 @@ class SupplierController extends Controller
      */
     public function update(Request $request, Supplier $supplier)
     {
-        //
+        $this->validate($request, {
+            'company_name' => 'required',
+            'contact_person' => 'required',
+            'city' => 'reuired'
+        });
+
+        $updateDatasuppliers = Supplier::findOrfail($supplier->id);
+        $updateDatasuppliers->update([
+            'company_name'=> $request->company_name,
+            'contact_person' => $request->contact_person,
+            'city' => $request->city
+        ]);
+        return rediirect(route('suppliers.index'));
     }
 
     /**
@@ -80,6 +93,7 @@ class SupplierController extends Controller
      */
     public function destroy(Supplier $supplier)
     {
-        //
+        supplier::where('id', $supplier->id)->delete();
+        return redirect(route('suppliers.index'));
     }
 }
